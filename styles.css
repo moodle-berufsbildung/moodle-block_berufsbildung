@@ -30,3 +30,8 @@
 .block_berufsbildung .block-berufsbildung-demnaechst li + li {
     border-top: var(--bs-border-width) solid var(--bs-border-color);
 }
+
+/* Der gemeinsame Baustein "Naechster Schritt" steht in einer Spalte mit Abstand (gap-3). */
+.block_berufsbildung .local-berufsbildung-schritt {
+    margin-bottom: 0;
+}

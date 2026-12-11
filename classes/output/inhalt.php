@@ -28,7 +28,7 @@ namespace block_berufsbildung\output;
 
 use block_berufsbildung\local\dashboard_daten;
 use local_berufsbildung\dashboard\aufgabe;
-use local_berufsbildung\nachweis\faelligkeit;
+use local_berufsbildung\output\naechster_schritt;
 use local_berufsbildung\output\semester_stepper;
 use moodle_url;
 
@@ -146,7 +146,6 @@ class inhalt {
      */
     public static function lernende_kontext(array $daten, int $jetzt): array {
         $stand = $daten['stand'];
-        $naechster = $daten['naechster'];
 
         $kontext = [
             'stand' => get_string('stand', 'block_berufsbildung', (object) [
@@ -155,36 +154,15 @@ class inhalt {
                 'gesamt' => $stand->gesamtsemester,
             ]),
             'stepper' => semester_stepper::render($stand->semester, $stand->gesamtsemester, kompakt: true),
-            'hasueberfaellig' => !empty($daten['ueberfaellig']),
-            'anzahlueberfaellig' => count($daten['ueberfaellig']),
-            'ueberfaellig' => [],
-            'hasnaechster' => $naechster !== null,
-            'naechster' => null,
-            'nichtsfaellig' => empty($daten['ueberfaellig']) && $naechster === null,
+            // Ueberfaellig, naechster Schritt oder nichts: der gemeinsame
+            // Baustein aus local_berufsbildung, wie auf "Meine Lehre".
+            'schritt' => naechster_schritt::fuer_faelligkeiten($daten['eigene'], $jetzt),
             'haseinsatz' => $daten['einsatz'] !== null,
             'einsatz' => null,
             'hasdemnaechst' => !empty($daten['demnaechst']),
             'demnaechst' => [],
             'meinelehreurl' => (new moodle_url('/local/berufsbildung/meine_lehre.php'))->out(false),
         ];
-
-        foreach ($daten['ueberfaellig'] as $nr => $faelligkeit) {
-            $kontext['ueberfaellig'][] = [
-                'erster' => $nr === 0,
-                'text' => $faelligkeit->eigene_bezeichnung,
-                'wann' => self::wann($faelligkeit->datum, $jetzt),
-                'url' => $faelligkeit->url,
-                'aktion' => self::aktion($faelligkeit),
-            ];
-        }
-        if ($naechster !== null) {
-            $kontext['naechster'] = [
-                'text' => $naechster->eigene_bezeichnung,
-                'wann' => self::wann($naechster->datum, $jetzt),
-                'url' => $naechster->url,
-                'aktion' => self::aktion($naechster),
-            ];
-        }
 
         if ($daten['einsatz'] !== null) {
             $einsatz = $daten['einsatz'];
@@ -390,16 +368,6 @@ class inhalt {
             'bild' => $person !== false ? $OUTPUT->user_picture($person, ['size' => 35, 'link' => false, 'alttext' => false]) : '',
             'name' => $person !== false ? fullname($person) : '',
         ];
-    }
-
-    /**
-     * Beschriftung der Schaltflaeche: was die Quelle vorgibt, sonst "Öffnen".
-     *
-     * @param faelligkeit $faelligkeit
-     * @return string
-     */
-    private static function aktion(faelligkeit $faelligkeit): string {
-        return $faelligkeit->aktion ?? get_string('oeffnen', 'block_berufsbildung');
     }
 
     /**

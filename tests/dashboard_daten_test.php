@@ -447,10 +447,13 @@ final class dashboard_daten_test extends advanced_testcase {
         $this->assertNull($sicht['naechster']);
         $this->assertSame(['Kommt'], array_column($sicht['demnaechst'], 'text'));
 
-        $kontext = inhalt::lernende_kontext($sicht, $jetzt);
-        $this->assertSame(2, $kontext['anzahlueberfaellig']);
-        $this->assertSame('Abschliessen', $kontext['ueberfaellig'][0]['aktion']);
-        $this->assertFalse($kontext['nichtsfaellig']);
+        // Im gemeinsamen Baustein: das aelteste gross mit seiner Handlung, das
+        // weitere kompakt darunter.
+        $schritt = inhalt::lernende_kontext($sicht, $jetzt)['schritt'];
+        $this->assertStringContainsString(get_string('schritt:ueberfaellig', 'local_berufsbildung', 2), $schritt);
+        $this->assertStringContainsString('Abschliessen', $schritt);
+        $this->assertStringContainsString('Auch alt', $schritt);
+        $this->assertStringNotContainsString('Kommt', $schritt);
     }
 
     public function test_datum_mit_fuehrender_null(): void {

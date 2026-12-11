@@ -203,6 +203,7 @@ class dashboard_daten {
 
         return [
             'stand' => $stand,
+            'eigene' => $eigene,
             'ueberfaellig' => $ueberfaellig,
             'naechster' => $naechster,
             'demnaechst' => array_slice($demnaechst, 0, self::MAX_DEMNAECHST),
