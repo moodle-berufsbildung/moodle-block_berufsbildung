@@ -2,11 +2,17 @@
 
 Alle nennenswerten Änderungen an diesem Plugin werden hier festgehalten. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
-## [Unreleased]
+## [0.5.0] — 2026-12-11
+
+Verlangt `local_berufsbildung` 2.3.0.
 
 ### Neu
 
 - `pix/logo.svg` (README, Startseite der Organisation) und `pix/icon.svg` (Moodle-Icon, erscheint in der Plugin-Übersicht) im Stil der übrigen Berufsbildungs-Plugins: schiefergraue Kachel mit Dashboard-Symbol.
+
+### Geändert
+
+- «Meine Lehre» zeigt Überfälliges und den nächsten Schritt im gemeinsamen Baustein `local_berufsbildung\output\naechster_schritt`, derselbe wie auf der Seite «Meine Lehre» und in der Lerndokumentation.
 
 ## [0.4.0] — 2026-12-11
 
