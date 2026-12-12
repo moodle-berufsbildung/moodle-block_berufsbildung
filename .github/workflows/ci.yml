@@ -39,7 +39,7 @@ jobs:
       - name: Checkout local_berufsbildung dependency
         uses: actions/checkout@v5
         with:
-          repository: jsAce7/moodle-local_berufsbildung
+          repository: moodle-berufsbildung/moodle-local_berufsbildung
           # Die API-Version folgt dem gepflegten Entwicklungszweig statt
           # einem still veraltenden Commit-Pin.
           ref: main
