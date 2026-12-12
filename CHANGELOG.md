@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Plugin werden hier festgehalten. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [Unreleased]
+
+### Neu
+
+- `pix/logo.svg` (README, Startseite der Organisation) und `pix/icon.svg` (Moodle-Icon, erscheint in der Plugin-Übersicht) im Stil der übrigen Berufsbildungs-Plugins: schiefergraue Kachel mit Dashboard-Symbol.
+
 ## [0.4.0] — 2026-12-11
 
 ### Geändert

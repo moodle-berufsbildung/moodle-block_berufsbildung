@@ -1,3 +1,5 @@
+<img src="pix/logo.svg" alt="" width="72" align="right">
+
 # Block Berufsbildung (`block_berufsbildung`)
 
 Dashboard-Block für die betriebliche Berufsbildung. Lernende sehen beim Login ihren nächsten Schritt, Berufsbildner/innen ihre offenen Aufgaben bei allen zugeordneten Lernenden.
