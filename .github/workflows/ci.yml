@@ -32,12 +32,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           path: plugin
 
       - name: Checkout local_berufsbildung dependency
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           repository: moodle-berufsbildung/moodle-local_berufsbildung
           # Die API-Version folgt dem gepflegten Entwicklungszweig statt
@@ -123,7 +123,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Version aus version.php lesen
         id: version
