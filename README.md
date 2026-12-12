@@ -2,7 +2,7 @@
 
 # Block Berufsbildung (`block_berufsbildung`)
 
-Dashboard-Block für die betriebliche Berufsbildung. Lernende sehen beim Login ihren nächsten Schritt, Berufsbildner/innen ihre offenen Aufgaben bei allen zugeordneten Lernenden.
+Dashboard-Block für die berufliche Grundbildung. Lernende sehen beim Login ihren nächsten Schritt, Berufsbildner/innen ihre offenen Aufgaben bei allen zugeordneten Lernenden.
 
 > **Status:** Version 0.4.0, `MATURITY_BETA`, für Moodle 5.3 LTS. Siehe [CHANGELOG.md](CHANGELOG.md).
 
