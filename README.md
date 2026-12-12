@@ -4,7 +4,7 @@
 
 Dashboard-Block für die berufliche Grundbildung. Lernende sehen beim Login ihren nächsten Schritt, Berufsbildner/innen ihre offenen Aufgaben bei allen zugeordneten Lernenden.
 
-> **Status:** Version 0.4.0, `MATURITY_BETA`, für Moodle 5.3 LTS. Siehe [CHANGELOG.md](CHANGELOG.md).
+> **Teil von [Moodle-Berufsbildung](https://github.com/moodle-berufsbildung)**, setzt `local_berufsbildung` voraus. Beta (`MATURITY_BETA`), für Moodle 5.3 LTS. Version und Änderungen stehen im [CHANGELOG](CHANGELOG.md).
 
 ## Was der Block zeigt
 
@@ -40,7 +40,7 @@ Gezeigt werden nur die **eigenen Aufgaben** wie im Kalender (`local_berufsbildun
 
 ## Installation
 
-**Voraussetzungen:** Moodle 5.3 LTS, `local_berufsbildung` 2.2.0 oder neuer.
+**Voraussetzungen:** Moodle 5.3 LTS, `local_berufsbildung` in mindestens der Version, die in [version.php](version.php) unter `$plugin->dependencies` steht.
 
 1. Das Plugin nach `blocks/berufsbildung` kopieren (im Moodle-5.3-Baum `public/blocks/berufsbildung`) oder die ZIP-Datei unter *Website-Administration ▸ Plugins ▸ Plugin installieren* hochladen.
 2. Upgrade ausführen: `php admin/cli/upgrade.php --non-interactive`.
@@ -65,6 +65,12 @@ Das Dashboard ist die Startseite. Ohne Zwischenspeicher fragte jeder Aufruf alle
 - Was sich nur mit der Zeit ändert (eine neue Frist zu Semesterbeginn), holt die Lebensdauer von zehn Minuten nach.
 - Ob jemand die Person betreut, wird bei jedem Aufruf neu geprüft (`api::get_lernende_for()`). Der Zwischenspeicher enthält nur die Fälligkeiten, nicht die Zuordnung.
 
+## Zusammenspiel mit anderen Plugins
+
+- **`local_berufsbildung`** (Pflicht) liefert Ausbildungsstand, Zuordnung, Versetzungsplan und über den Nachweis-Collector die Fälligkeiten aller Quellen. Der Block liest nur über dessen `api`, `nachweis\…` und `dashboard\…`, nie über Tabellen.
+- **`local_lerndokumentation`**, **`local_bildungsbericht`** und **`local_uekkn`** (optional) erscheinen mit ihren Fälligkeiten, sobald sie installiert sind. Der Block kennt keine ihrer Klassen.
+- **`local_bildungsbericht`** liefert zusätzlich den Teil «Meine Abteilung» für Fachvorgesetzte, siehe oben.
+
 ## Datenschutz
 
 Der Block speichert nichts dauerhaft (`null_provider`); der Zwischenspeicher hält Fälligkeiten höchstens zehn Minuten. Er zeigt nur an, was `local_berufsbildung`, `local_lerndokumentation`, `local_bildungsbericht` und `local_uekkn` liefern. Deren Datenschutz-Provider decken diese Daten ab.
@@ -78,7 +84,7 @@ Aus der Entwicklungsumgebung `~/moodle-dev/` (eingehängt nach `public/blocks/be
 docker exec moodle-docker-webserver-1 vendor/bin/phpunit public/blocks/berufsbildung/tests/dashboard_daten_test.php
 ```
 
-Die CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) prüft Moodle 5.3 mit PHP 8.4 und MariaDB. Wie bei den übrigen Plugins checkt sie `local_berufsbildung` mit dem Repository-Secret `BERUFSBILDUNG_DEPLOY_KEY` aus, einem Lese-Schlüssel, der dort als Deploy-Key «block_berufsbildung CI (read-only)» eingetragen ist. Ändert ein Push auf `main` `$plugin->release`, legt der Job `release` den Tag `v<release>` und ein GitHub-Release mit dem ZIP `block_berufsbildung-v<release>.zip` an; die Notizen sind der CHANGELOG-Abschnitt.
+Die CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) prüft Moodle 5.3 mit PHP 8.4 und MariaDB. Wie bei den übrigen Plugins holt sie `local_berufsbildung` aus dessen öffentlichem Repository (Zweig `main`). Ändert ein Push auf `main` `$plugin->release`, legt der Job `release` den Tag `v<release>` und ein GitHub-Release mit dem ZIP `block_berufsbildung-v<release>.zip` an; die Notizen sind der CHANGELOG-Abschnitt.
 
 ## Lizenz
 
