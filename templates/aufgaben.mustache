@@ -72,9 +72,9 @@
 <div class="block-berufsbildung-aufgaben{{#abstand}} mt-4 pt-3 border-top{{/abstand}}">
     {{#ueberschrift}}<h4 class="h5 mb-2">{{ueberschrift}}</h4>{{/ueberschrift}}
     {{#allesruhig}}
-    <p class="d-flex align-items-center gap-2 mb-3">
-        <span class="text-success">{{#pix}} i/checkedcircle, core {{/pix}}</span><span>{{#str}} alles_ruhig, block_berufsbildung {{/str}}</span>
-    </p>
+    <div class="mb-3">
+        {{< local_berufsbildung/erledigt }}{{$text}}{{#str}} alles_ruhig, block_berufsbildung {{/str}}{{/text}}{{/ local_berufsbildung/erledigt }}
+    </div>
     {{/allesruhig}}
     {{#hasueberfaellig}}
     <h5 class="h6 fw-bold text-danger-emphasis bg-light rounded px-3 py-2 mb-0">{{#str}} ueberfaellig, block_berufsbildung {{/str}} · {{anzahlueberfaellig}}</h5>

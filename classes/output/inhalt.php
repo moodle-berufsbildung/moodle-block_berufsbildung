@@ -379,17 +379,8 @@ class inhalt {
      * @return string
      */
     public static function wann(int $datum, int $jetzt): string {
-        $tage = (int) round((usergetmidnight($datum) - usergetmidnight($jetzt)) / DAYSECS);
-        $a = (object) ['tage' => abs($tage), 'datum' => self::datum($datum)];
-        if ($tage < 0) {
-            return get_string($tage === -1 ? 'wann_seit_gestern' : 'wann_seit_tagen', 'block_berufsbildung', $a);
-        }
-
-        return get_string(match ($tage) {
-            0 => 'wann_heute',
-            1 => 'wann_morgen',
-            default => 'wann_in_tagen',
-        }, 'block_berufsbildung', $a);
+        // Dieselbe Formulierung wie im gemeinsamen Baustein (local_berufsbildung 2.3.0).
+        return naechster_schritt::wann($datum, $jetzt);
     }
 
     /**
@@ -399,7 +390,6 @@ class inhalt {
      * @return string
      */
     private static function datum(int $zeitpunkt): string {
-        // Ohne fixday: Moodle striche sonst die Null nur beim Tag ("3.01.").
-        return userdate($zeitpunkt, get_string('strftimedatum', 'block_berufsbildung'), 99, false);
+        return \local_berufsbildung\output\datum::kurz($zeitpunkt);
     }
 }

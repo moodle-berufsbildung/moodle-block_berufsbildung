@@ -13,6 +13,7 @@ Verlangt `local_berufsbildung` 2.3.0.
 ### Geändert
 
 - «Meine Lehre» zeigt Überfälliges und den nächsten Schritt im gemeinsamen Baustein `local_berufsbildung\output\naechster_schritt`, derselbe wie auf der Seite «Meine Lehre» und in der Lerndokumentation.
+- Fristen und Daten über `local_berufsbildung` (`naechster_schritt::wann()`, `datum::kurz()`), «Alles erledigt» über das gemeinsame Template `erledigt`.
 
 ## [0.4.0] — 2026-12-11
 
