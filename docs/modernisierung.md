@@ -1,0 +1,35 @@
+# Modernisierung von block_berufsbildung
+
+Stand: 13. Dezember 2026, geprüft gegen Moodle 5.3.2+ und PHP 8.4.
+
+Die Massnahmen M1 bis M7, die für die ganze Sammlung gelten, beschreibt
+`docs/modernisierung.md` in local_berufsbildung. Dieser Plan nennt, was sie
+für den Block bedeuten.
+
+Der Block ist klein und entspricht bereits den Empfehlungen: Ausgabe nur
+über Templates, Hooks für die Aktualisierung (`faelligkeiten_geaendert`),
+Cache mit gezielter Invalidierung, Datenschutz als `null_provider` (er
+speichert keine personenbezogenen Daten). M6 und M7 entfallen.
+
+## Die gemeinsamen Massnahmen im Block
+
+| Massnahme | Was hier zu tun ist |
+|---|---|
+| M1 Hooks | `berufsbildung_hilfe` in `lib.php` durch einen Callback auf `hilfe_sammeln` in `db/hooks.php` ersetzen; `lib.php` fällt danach ganz weg; verlangt local_berufsbildung 3.0.0 |
+| M2 PHPUnit-Attribute | 3 `@covers` neben bereits vorhandenen Attributen entfernen |
+| M3 CI | `ci.yml` durch Aufruf des gemeinsamen Workflows ersetzen; neu `codechecker --max-warnings 0` und `phpdoc --max-warnings 0` |
+| M4 Uhr | 4 Stellen mit `time()` (Fälligkeiten, Cache-Ablauf) |
+| M5 Klassennamen | `moodle_url` 3, `context_*` 2 |
+
+## Plugin-eigener Punkt
+
+### B1 – Reife auf Stabil (Priorität 3)
+
+Der Block ist als `MATURITY_BETA` markiert, die übrigen Plugins als
+`MATURITY_STABLE`. Nach der Umstellung auf die Hooks und einem Semester im
+Einsatz ohne Fehler: `MATURITY_STABLE`, README-Statuszeile anpassen.
+
+## Reihenfolge und Aufwand
+
+M3 und M2 mit der ganzen Sammlung, M1 nach local_berufsbildung 3.0.0,
+danach M4, M5 und B1. Zusammen etwa ein halber Tag.
