@@ -25,16 +25,17 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_berufsbildung';
-$plugin->version   = 2026121104;
+$plugin->version   = 2026121400;
 $plugin->requires  = 2026100500; // Moodle 5.3 LTS.
 $plugin->supported = [503, 503]; // Wie die CI-Matrix.
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.5.0';
+$plugin->release   = '0.6.0';
 $plugin->dependencies = [
+    // 2026121402 (3.0.0): die Sammel-Hooks hilfe_sammeln und dashboard_sammeln.
     // 2026121102 (2.3.0): output\naechster_schritt, der gemeinsame Baustein.
     // 2026121101 (2.2.0): faelligkeit::$aktion und der Hook
     // faelligkeiten_geaendert. Davor 2026121100 (2.1.0): ab hier ist die Aufloesung des Lehrvertrags im
     // Ausbildungsstand beruecksichtigt; Collector, Faelligkeiten und
     // semester_stepper gibt es schon laenger.
-    'local_berufsbildung' => 2026121102,
+    'local_berufsbildung' => 2026121402,
 ];

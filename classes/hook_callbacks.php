@@ -15,18 +15,30 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Callbacks fuer local_berufsbildung.
+ * Callbacks fuer die Sammel-Hooks von local_berufsbildung.
  *
  * @package    block_berufsbildung
  * @copyright  2026 jsAce7
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+declare(strict_types=1);
+
+namespace block_berufsbildung;
+
+use local_berufsbildung\hook\hilfe_sammeln;
+
 /**
- * Abschnitte fuer die gemeinsame Hilfeseite von local_berufsbildung.
- *
- * @return \local_berufsbildung\hilfe\abschnitt[]
+ * Meldet den Block bei local_berufsbildung an, registriert in db/hooks.php.
+ * Bis 0.5.0 lief das ueber block_berufsbildung_berufsbildung_hilfe() in lib.php.
  */
-function block_berufsbildung_berufsbildung_hilfe(): array {
-    return \block_berufsbildung\hilfe::abschnitte();
+final class hook_callbacks {
+    /**
+     * Meldet die Abschnitte des Blocks an die gemeinsame Hilfeseite.
+     *
+     * @param hilfe_sammeln $hook
+     */
+    public static function hilfe_sammeln(hilfe_sammeln $hook): void {
+        $hook->hinzufuegen('block_berufsbildung', static fn(): array => hilfe::abschnitte());
+    }
 }

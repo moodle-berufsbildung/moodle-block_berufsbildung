@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen an diesem Plugin werden hier festgehalten. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [0.6.0] — 2026-12-14
+
+Verlangt `local_berufsbildung` 3.0.0.
+
+### Geändert
+
+- **Hilfe über den Hook `hilfe_sammeln`** statt über `block_berufsbildung_berufsbildung_hilfe()` (Modernisierung M1). Der Callback steht in `classes/hook_callbacks.php`, angemeldet in `db/hooks.php`; `lib.php` fällt ganz weg.
+
 ## [0.5.0] — 2026-12-11
 
 Verlangt `local_berufsbildung` 2.3.0.
