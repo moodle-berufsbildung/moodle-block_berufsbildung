@@ -15,7 +15,7 @@ Dashboard-Block der Berufsbildung. Ein dünnes Plugin: Er zeigt an, was `local_b
 
 Massgebend sind die Gestaltungsrichtlinien in `local_berufsbildung`, `docs/gestaltung.md` (in der Entwicklungsumgebung `~/moodle-dev/plugins/berufsbildung/docs/gestaltung.md`). Vor jeder sichtbaren Änderung lesen. Die Kurzfassung:
 
-- Die Bausteine aus `local_berufsbildung` verwenden statt nachbauen: `output\status_ton` (Status), `output\naechster_schritt`, `output\hinweis`, `output\knopf`, `output\datum`, Template `local_berufsbildung/erledigt`.
+- Die Bausteine aus `local_berufsbildung` verwenden statt nachbauen: `output\status_ton` (Status), `output\naechster_schritt`, `output\hinweis`, `output\knopf`, `output\datum`, `output\seitenkopf`, `output\kopfangaben`, Template `local_berufsbildung/erledigt`.
 - Moodle Boost, ruhig: keine grossen Farbflächen, keine eigenen Hex-Farben, Akzent nur Moodle-Blau.
 - Status nur in den vier Tönen (grau offen, blau wartet, grün erledigt, rot nur überfällig).
 - Eine Hauptaktion je Bereich, sonst umrandet blau; grau nur in Formularen; Knöpfe heissen wie die Handlung.

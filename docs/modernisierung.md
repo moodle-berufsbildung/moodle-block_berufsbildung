@@ -17,7 +17,7 @@ speichert keine personenbezogenen Daten). M6 und M7 entfallen.
 |---|---|
 | M1 Hooks | `berufsbildung_hilfe` in `lib.php` durch einen Callback auf `hilfe_sammeln` in `db/hooks.php` ersetzen; `lib.php` fällt danach ganz weg; verlangt local_berufsbildung 3.0.0 |
 | M2 PHPUnit-Attribute | 3 `@covers` neben bereits vorhandenen Attributen entfernen |
-| M3 CI | `ci.yml` durch Aufruf des gemeinsamen Workflows ersetzen; neu `codechecker --max-warnings 0` und `phpdoc --max-warnings 0` |
+| M3 CI | **Erledigt am 14.12.2026.** `ci.yml` ruft den gemeinsamen Workflow auf; Code-Checker und PHPDoc-Checker waren schon ohne Warnung |
 | M4 Uhr | 4 Stellen mit `time()` (Fälligkeiten, Cache-Ablauf) |
 | M5 Klassennamen | `moodle_url` 3, `context_*` 2 |
 
