@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace block_berufsbildung;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\block_berufsbildung\hilfe::class)]
 /**
  * Wer welche Abschnitte sieht, und dass sie rendern.
- *
- * @covers \block_berufsbildung\hilfe
  */
+#[CoversClass(\block_berufsbildung\hilfe::class)]
 final class hilfe_test extends advanced_testcase {
     public function test_ohne_lehre_und_zuordnung_keine_abschnitte(): void {
         $this->resetAfterTest();
