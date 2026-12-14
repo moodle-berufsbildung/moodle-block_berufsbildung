@@ -35,15 +35,13 @@ use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\nachweis\faelligkeit;
 use local_berufsbildung\nachweis\provider;
 use local_berufsbildung\nachweis\quelle_mit_faelligkeiten;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\block_berufsbildung\local\dashboard_daten::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\block_berufsbildung\output\inhalt::class)]
 /**
  * Lernende sehen ihren naechsten Schritt, Berufsbildner/innen ihre Aufgaben.
- *
- * @covers \block_berufsbildung\local\dashboard_daten
- * @covers \block_berufsbildung\output\inhalt
  */
+#[CoversClass(\block_berufsbildung\local\dashboard_daten::class)]
+#[CoversClass(\block_berufsbildung\output\inhalt::class)]
 final class dashboard_daten_test extends advanced_testcase {
     /**
      * Ein Collector mit einer einzigen Quelle, die fuer jede Person die
