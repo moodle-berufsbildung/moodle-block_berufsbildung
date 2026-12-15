@@ -29,4 +29,8 @@ $callbacks = [
         'hook' => \local_berufsbildung\hook\faelligkeiten_geaendert::class,
         'callback' => [\block_berufsbildung\local\dashboard_daten::class, 'vergiss'],
     ],
+    [
+        'hook' => \local_berufsbildung\hook\hilfe_sammeln::class,
+        'callback' => [\block_berufsbildung\hook_callbacks::class, 'hilfe_sammeln'],
+    ],
 ];

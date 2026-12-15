@@ -28,11 +28,11 @@ Dashboard-Block für die berufliche Grundbildung. Lernende sehen beim Login ihre
 - ihre Arbeitsplatzberichte wie oben eingeteilt: überfällig, diese Woche, und unter **Offen** ohne Frist (Gespräch bestätigen, freiwillige Berichte), mit *Ausfüllen* oder *Gespräch bestätigen*,
 - wer jetzt in der Abteilung ist und wer demnächst kommt, Link auf «Meine Arbeitsplatzberichte».
 
-Diesen Teil liefert der Bildungsbericht über die Anschlussstelle `local_berufsbildung\dashboard\teil` (Funktion `<komponente>_berufsbildung_dashboard()` in der `lib.php` eines Plugins). Der Block kennt dessen Klassen nicht; er teilt nur die gelieferten Aufgaben (`dashboard\aufgabe`) ein, bündelt und zeigt sie an.
+Diesen Teil liefert der Bildungsbericht über die Anschlussstelle `local_berufsbildung\dashboard\teil` (Hook `local_berufsbildung\hook\dashboard_sammeln`). Der Block kennt dessen Klassen nicht; er teilt nur die gelieferten Aufgaben (`dashboard\aufgabe`) ein, bündelt und zeigt sie an.
 
 **Mehrere Rollen:** Die Teile stehen untereinander, jeder mit eigener Überschrift: «Meine Lernenden», die Teile der Plugins (etwa «Meine Abteilung»), «Meine Lehre». Zuerst, was man für andere erledigen muss. Der Block heisst dann «Berufsbildung», mit nur einem Teil wie dieser.
 
-Die Anleitungen für Lernende, Berufsbildner/innen und Administration stehen auf der gemeinsamen Hilfeseite von `local_berufsbildung` (Callback `block_berufsbildung_berufsbildung_hilfe()` in [lib.php](lib.php), Texte unter `templates/hilfe/`, nur Deutsch).
+Die Anleitungen für Lernende, Berufsbildner/innen und Administration stehen auf der gemeinsamen Hilfeseite von `local_berufsbildung` (Hook `hilfe_sammeln` in [classes/hook_callbacks.php](classes/hook_callbacks.php), Texte unter `templates/hilfe/`, nur Deutsch).
 
 Wer keine dieser Rollen hat, sieht nichts: Der Block bleibt leer und wird ausserhalb des Bearbeitungsmodus ausgeblendet.
 

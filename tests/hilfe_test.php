@@ -27,12 +27,14 @@ declare(strict_types=1);
 namespace block_berufsbildung;
 
 use advanced_testcase;
+use local_berufsbildung\hook\hilfe_sammeln;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Wer welche Abschnitte sieht, und dass sie rendern.
  */
 #[CoversClass(\block_berufsbildung\hilfe::class)]
+#[CoversClass(hook_callbacks::class)]
 final class hilfe_test extends advanced_testcase {
     public function test_ohne_lehre_und_zuordnung_keine_abschnitte(): void {
         $this->resetAfterTest();
@@ -57,12 +59,11 @@ final class hilfe_test extends advanced_testcase {
         }
     }
 
-    public function test_callback_meldet_die_abschnitte(): void {
-        global $CFG;
+    public function test_hook_meldet_die_abschnitte(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        require_once($CFG->dirroot . '/blocks/berufsbildung/lib.php');
 
-        $this->assertCount(1, block_berufsbildung_berufsbildung_hilfe());
+        $hook = \core\di::get(\core\hook\manager::class)->dispatch(new hilfe_sammeln());
+        $this->assertCount(1, $hook->angemeldet()['block_berufsbildung'][0]());
     }
 }
