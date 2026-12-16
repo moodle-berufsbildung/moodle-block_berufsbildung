@@ -18,7 +18,7 @@ speichert keine personenbezogenen Daten). M6 und M7 entfallen.
 | M1 Hooks | **Erledigt am 14.12.2026.** `berufsbildung_hilfe` in `lib.php` durch einen Callback auf `hilfe_sammeln` in `db/hooks.php` ersetzen; `lib.php` fällt danach ganz weg; verlangt local_berufsbildung 3.0.0 |
 | M2 PHPUnit-Attribute | **Erledigt am 14.12.2026.** 3 doppelte `@covers` entfernt, Attribute mit `use` |
 | M3 CI | **Erledigt am 14.12.2026.** `ci.yml` ruft den gemeinsamen Workflow auf; Code-Checker und PHPDoc-Checker waren schon ohne Warnung |
-| M4 Uhr | 4 Stellen mit `time()` (Fälligkeiten, Cache-Ablauf) |
+| M4 Uhr | **Erledigt am 16.12.2026** (0.7.0). Die Standardzeit in `dashboard_daten` und `output\inhalt` kommt von `\core\clock`; die Tests mit angehaltener Uhr |
 | M5 Klassennamen | `moodle_url` 3, `context_*` 2 |
 
 ## Plugin-eigener Punkt
