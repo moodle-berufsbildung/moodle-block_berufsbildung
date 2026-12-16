@@ -177,7 +177,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_lernende_sehen_ihren_naechsten_schritt_und_den_einsatz(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         $lernende = $this->lernende();
         $id = (int) $lernende->id;
         $generator = $this->getDataGenerator()->get_plugin_generator('local_berufsbildung');
@@ -214,7 +214,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_berufsbildner_sehen_ihre_aufgaben_nach_dringlichkeit(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         $lernende = $this->lernende();
         $berufsbildner = $this->getDataGenerator()->create_user(['firstname' => 'Sandra', 'lastname' => 'Muster']);
         $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_zuordnung([
@@ -257,7 +257,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_gleiche_aufgaben_mit_derselben_frist_kommen_gebuendelt(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         [$berufsbildnerin, $lernende] = $this->berufsbildnerin_mit(4);
         $frist = $jetzt + 3 * DAYSECS;
         $jeperson = [];
@@ -295,7 +295,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_schaltflaeche_nennt_die_aktion_der_quelle(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         [$berufsbildnerin, $lernende] = $this->berufsbildnerin_mit(1);
         $daten = new dashboard_daten($this->collector([(int) $lernende[0]->id => [
             $this->faelligkeit('Visum', $jetzt + DAYSECS, faelligkeit::AUFGABE_ZUSTAENDIGE, 'Visieren'),
@@ -310,7 +310,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_zwischenspeicher_bis_eine_quelle_etwas_aendert(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         [$berufsbildnerin, $lernende] = $this->berufsbildnerin_mit(1);
         $id = (int) $lernende[0]->id;
         $vorher = new dashboard_daten($this->collector([$id => [
@@ -360,7 +360,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_nur_fachvorgesetzt_heisst_der_block_wie_der_teil(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         $fv = $this->getDataGenerator()->create_user();
         $lernende = $this->lernende();
         $daten = new dashboard_daten(
@@ -386,7 +386,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_mehrere_rollen_mit_ueberschriften_in_fester_reihenfolge(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         [$berufsbildnerin, $lernende] = $this->berufsbildnerin_mit(1);
         $daten = new dashboard_daten(
             $this->collector([]),
@@ -406,7 +406,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_ruhige_woche_zeigt_die_naechsten_zwei_aufgaben(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         [$berufsbildnerin, $lernende] = $this->berufsbildnerin_mit(3);
         $jeperson = [];
         foreach ($lernende as $i => $person) {
@@ -430,7 +430,7 @@ final class dashboard_daten_test extends advanced_testcase {
 
     public function test_ueberfaelliges_steht_oben_und_nicht_unter_demnaechst(): void {
         $this->resetAfterTest();
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         $lernende = $this->lernende();
         $id = (int) $lernende->id;
         $daten = new dashboard_daten($this->collector([$id => [
@@ -465,7 +465,7 @@ final class dashboard_daten_test extends advanced_testcase {
     public function test_der_naechste_einsatz_steht_im_einsatzkasten(): void {
         $this->resetAfterTest();
         $this->setTimezone('Europe/Zurich');
-        $jetzt = time();
+        $jetzt = $this->mock_clock_with_frozen()->time();
         $lernende = $this->lernende();
         $id = (int) $lernende->id;
         $generator = $this->getDataGenerator()->get_plugin_generator('local_berufsbildung');

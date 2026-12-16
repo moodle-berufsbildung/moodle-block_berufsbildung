@@ -62,7 +62,7 @@ class inhalt {
         global $OUTPUT;
 
         $daten ??= new dashboard_daten();
-        $jetzt ??= time();
+        $jetzt ??= \core\di::get(\core\clock::class)->time();
 
         // Je Teil: Titel, Template und Kontext.
         $teile = [];

@@ -147,7 +147,7 @@ class dashboard_daten {
      *         [name, von]|null; oder null)
      */
     public function fuer_lernende(int $userid, ?int $jetzt = null): ?array {
-        $jetzt ??= time();
+        $jetzt ??= \core\di::get(\core\clock::class)->time();
         if (!hook_callbacks::sieht_meine_lehre($userid) || api::get_ausbildungsphase($userid, $jetzt) !== api::PHASE_LAUFEND) {
             return null;
         }
@@ -244,7 +244,7 @@ class dashboard_daten {
      * @return array|null anzahllernende und die Einteilung aus einteilen()
      */
     public function fuer_berufsbildner(int $userid, ?int $jetzt = null): ?array {
-        $jetzt ??= time();
+        $jetzt ??= \core\di::get(\core\clock::class)->time();
         if (!hook_callbacks::sieht_meine_lernenden($userid)) {
             return null;
         }
@@ -303,7 +303,7 @@ class dashboard_daten {
      * @return array Liste von ['teil' => teil] + einteilen()
      */
     public function fuer_teile(int $userid, ?int $jetzt = null): array {
-        $jetzt ??= time();
+        $jetzt ??= \core\di::get(\core\clock::class)->time();
         $teile = $this->teilequelle !== null ? ($this->teilequelle)($userid) : teil::alle($userid);
 
         return array_map(

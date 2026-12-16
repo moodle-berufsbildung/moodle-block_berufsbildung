@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Plugin werden hier festgehalten. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [0.7.0] — 2026-12-16
+
+### Geändert
+
+- **Zeit über `\core\clock`** (Modernisierung M4): Fälligkeiten und Dashboard lesen die Zeit über die Uhr von Moodle statt über `time()`; die Tests halten sie mit `mock_clock_with_frozen()` an. Für die Bedienung ändert sich nichts.
+
 ## [0.6.0] — 2026-12-14
 
 Verlangt `local_berufsbildung` 3.0.0.

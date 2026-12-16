@@ -25,11 +25,11 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_berufsbildung';
-$plugin->version   = 2026121400;
+$plugin->version   = 2026121600;
 $plugin->requires  = 2026100500; // Moodle 5.3 LTS.
 $plugin->supported = [503, 503]; // Wie die CI-Matrix.
 $plugin->maturity  = MATURITY_BETA;
-$plugin->release   = '0.6.0';
+$plugin->release   = '0.7.0';
 $plugin->dependencies = [
     // 2026121402 (3.0.0): die Sammel-Hooks hilfe_sammeln und dashboard_sammeln.
     // 2026121102 (2.3.0): output\naechster_schritt, der gemeinsame Baustein.
