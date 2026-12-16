@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace block_berufsbildung;
 
 use advanced_testcase;
+use core\context;
 use local_berufsbildung\hook\hilfe_sammeln;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -48,7 +49,7 @@ final class hilfe_test extends advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $PAGE->set_url('/local/berufsbildung/hilfe.php');
-        $PAGE->set_context(\context_system::instance());
+        $PAGE->set_context(context\system::instance());
 
         $anker = array_map(static fn ($a) => $a->anker, hilfe::abschnitte());
         $this->assertSame(['dashboard-einrichten'], $anker);

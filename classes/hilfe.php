@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace block_berufsbildung;
 
-use context_system;
+use core\context;
 use local_berufsbildung\hilfe\abschnitt;
 use local_berufsbildung\hook_callbacks;
 
@@ -58,7 +58,7 @@ final class hilfe {
         if (hook_callbacks::sieht_meine_lernenden($userid)) {
             $abschnitte[] = self::abschnitt(abschnitt::BERUFSBILDNER, 'dashboard-berufsbildner', 'berufsbildner');
         }
-        if (has_capability('moodle/my:configsyspages', context_system::instance())) {
+        if (has_capability('moodle/my:configsyspages', context\system::instance())) {
             $abschnitte[] = self::abschnitt(abschnitt::ADMINISTRATION, 'dashboard-einrichten', 'einrichten');
         }
 

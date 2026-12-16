@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Plugin werden hier festgehalten. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [0.8.0] — 2026-12-16
+
+### Geändert
+
+- **Klassennamen von Moodle 5** (Modernisierung M5): Der Code verwendet die neuen Namen der Kernklassen (`\core\url`, `\core\output\html_writer`, `\core\context\system`, `\core\exception\moodle_exception`, `\core\user`) statt der alten Aliase. Für die Bedienung ändert sich nichts.
+
 ## [0.7.0] — 2026-12-16
 
 ### Geändert

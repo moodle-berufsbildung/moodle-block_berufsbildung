@@ -19,7 +19,7 @@ speichert keine personenbezogenen Daten). M6 und M7 entfallen.
 | M2 PHPUnit-Attribute | **Erledigt am 14.12.2026.** 3 doppelte `@covers` entfernt, Attribute mit `use` |
 | M3 CI | **Erledigt am 14.12.2026.** `ci.yml` ruft den gemeinsamen Workflow auf; Code-Checker und PHPDoc-Checker waren schon ohne Warnung |
 | M4 Uhr | **Erledigt am 16.12.2026** (0.7.0). Die Standardzeit in `dashboard_daten` und `output\inhalt` kommt von `\core\clock`; die Tests mit angehaltener Uhr |
-| M5 Klassennamen | `moodle_url` 3, `context_*` 2 |
+| M5 Klassennamen | **Erledigt am 16.12.2026** (0.8.0). Mit `scripts/klassennamen.sh` der Entwicklungsumgebung in 5 Dateien |
 
 ## Plugin-eigener Punkt
 
@@ -33,3 +33,6 @@ Einsatz ohne Fehler: `MATURITY_STABLE`, README-Statuszeile anpassen.
 
 M3 und M2 mit der ganzen Sammlung, M1 nach local_berufsbildung 3.0.0,
 danach M4, M5 und B1. Zusammen etwa ein halber Tag.
+
+Stand 16.12.2026: M4 und M5 erledigt. Offen bleibt B1, frühestens nach einem
+Semester im Einsatz.

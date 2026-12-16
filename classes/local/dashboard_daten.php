@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace block_berufsbildung\local;
 
+use core\exception\moodle_exception;
 use local_berufsbildung\api;
 use local_berufsbildung\dashboard\aufgabe;
 use local_berufsbildung\dashboard\teil;
@@ -257,7 +258,7 @@ class dashboard_daten {
         foreach ($lernende as $lernendeid) {
             try {
                 $faelligkeiten = $this->faelligkeiten($userid, (int) $lernendeid);
-            } catch (\moodle_exception $e) {
+            } catch (moodle_exception $e) {
                 // Zuordnung waehrend des Aufrufs beendet: dann ist nichts zu tun.
                 continue;
             }
