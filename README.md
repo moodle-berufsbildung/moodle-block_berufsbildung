@@ -4,7 +4,7 @@
 
 Dashboard-Block für die berufliche Grundbildung. Lernende sehen beim Login ihren nächsten Schritt, Berufsbildner/innen ihre offenen Aufgaben bei allen zugeordneten Lernenden.
 
-> **Teil von [Moodle-Berufsbildung](https://github.com/moodle-berufsbildung)**, setzt `local_berufsbildung` voraus. Beta (`MATURITY_BETA`), für Moodle 5.3 LTS. Version und Änderungen stehen im [CHANGELOG](CHANGELOG.md).
+> **Teil von [Moodle-Berufsbildung](https://github.com/moodle-berufsbildung)**, setzt `local_berufsbildung` voraus. Stabil (`MATURITY_STABLE`), für Moodle 5.3 LTS. Version und Änderungen stehen im [CHANGELOG](CHANGELOG.md).
 
 ## Was der Block zeigt
 
