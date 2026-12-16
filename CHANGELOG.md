@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an diesem Plugin werden hier festgehalten. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [1.0.0] — 2026-12-16
+
+### Geändert
+
+- **Stabil** (Modernisierung B1): Der Block ist als `MATURITY_STABLE` markiert, wie die übrigen Plugins der Berufsbildung. Funktion und Bedienung bleiben gleich wie in 0.8.0.
+
 ## [0.8.0] — 2026-12-16
 
 ### Geändert

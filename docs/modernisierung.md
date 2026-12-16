@@ -29,10 +29,12 @@ Der Block ist als `MATURITY_BETA` markiert, die übrigen Plugins als
 `MATURITY_STABLE`. Nach der Umstellung auf die Hooks und einem Semester im
 Einsatz ohne Fehler: `MATURITY_STABLE`, README-Statuszeile anpassen.
 
+**Erledigt am 16.12.2026** (1.0.0), auf Wunsch schon vor dem Semester im
+Einsatz.
+
 ## Reihenfolge und Aufwand
 
 M3 und M2 mit der ganzen Sammlung, M1 nach local_berufsbildung 3.0.0,
 danach M4, M5 und B1. Zusammen etwa ein halber Tag.
 
-Stand 16.12.2026: M4 und M5 erledigt. Offen bleibt B1, frühestens nach einem
-Semester im Einsatz.
+Stand 16.12.2026: alles erledigt.
