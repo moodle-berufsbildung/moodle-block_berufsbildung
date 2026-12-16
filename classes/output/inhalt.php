@@ -27,10 +27,12 @@ declare(strict_types=1);
 namespace block_berufsbildung\output;
 
 use block_berufsbildung\local\dashboard_daten;
+use core\output\html_writer;
+use core\url;
+use core\user;
 use local_berufsbildung\dashboard\aufgabe;
 use local_berufsbildung\output\naechster_schritt;
 use local_berufsbildung\output\semester_stepper;
-use moodle_url;
 
 /**
  * Teile je nach Rolle, in dieser Reihenfolge: "Meine Lernenden" fuer
@@ -78,7 +80,7 @@ class inhalt {
                         ? get_string('lernende_eine', 'block_berufsbildung')
                         : get_string('lernende_anzahl', 'block_berufsbildung', $berufsbildner['anzahllernende']),
                     [],
-                    (new moodle_url('/local/berufsbildung/meine_lernenden.php'))->out(false),
+                    (new url('/local/berufsbildung/meine_lernenden.php'))->out(false),
                     get_string('zu_meine_lernenden', 'block_berufsbildung')
                 ),
             ];
@@ -161,7 +163,7 @@ class inhalt {
             'einsatz' => null,
             'hasdemnaechst' => !empty($daten['demnaechst']),
             'demnaechst' => [],
-            'meinelehreurl' => (new moodle_url('/local/berufsbildung/meine_lehre.php'))->out(false),
+            'meinelehreurl' => (new url('/local/berufsbildung/meine_lehre.php'))->out(false),
         ];
 
         if ($daten['einsatz'] !== null) {
@@ -318,7 +320,7 @@ class inhalt {
             $zeilen[] = [
                 'gebuendelt' => true,
                 'buendel' => [
-                    'id' => \html_writer::random_id('block-berufsbildung-buendel'),
+                    'id' => html_writer::random_id('block-berufsbildung-buendel'),
                     'text' => $einzelbuendel['bezeichnung'],
                     'personen' => get_string('buendel_personen', 'block_berufsbildung', $anzahlpersonen),
                     'wann' => $einzelbuendel['frist'] !== null
@@ -362,7 +364,7 @@ class inhalt {
     private static function person(int $userid): array {
         global $OUTPUT;
 
-        $person = \core_user::get_user($userid);
+        $person = user::get_user($userid);
 
         return [
             'bild' => $person !== false ? $OUTPUT->user_picture($person, ['size' => 35, 'link' => false, 'alttext' => false]) : '',

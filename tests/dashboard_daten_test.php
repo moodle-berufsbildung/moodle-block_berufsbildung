@@ -29,6 +29,7 @@ namespace block_berufsbildung;
 use advanced_testcase;
 use block_berufsbildung\local\dashboard_daten;
 use block_berufsbildung\output\inhalt;
+use core\url;
 use local_berufsbildung\dashboard\aufgabe;
 use local_berufsbildung\dashboard\teil;
 use local_berufsbildung\nachweis\collector;
@@ -353,7 +354,7 @@ final class dashboard_daten_test extends advanced_testcase {
                 ),
             ],
             [['titel' => 'Jetzt in der Abteilung', 'eintraege' => [['lernendeid' => $lernendeid, 'text' => 'Montage · bis Fr']]]],
-            new \moodle_url('/local/bildungsbericht/apb.php'),
+            new url('/local/bildungsbericht/apb.php'),
             'Zu meinen Arbeitsplatzberichten'
         );
     }
